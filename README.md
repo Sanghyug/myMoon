@@ -1,57 +1,7 @@
-# 나의달 · Mea Luna
+# 나의 달 · Mea Luna
 
-앱인토스 현재 개발 버전은 **app/** 폴더에 있습니다. 루트의 lib/, android/, ios/ 등은 기존 Flutter 원본입니다.
+독립 웹앱은 app/에 있습니다. 루트 Flutter 소스는 원작 보관용입니다.
 
-## 사무실에서 이어하기
+공개 웹앱: https://mymoon-two.vercel.app
 
-Node.js 22 이상과 Git을 설치한 PC에서:
-
-```powershell
-git clone https://github.com/Sanghyug/myMoon.git
-cd myMoon/app
-npm ci
-Copy-Item .env.example .env.local
-npm run dev
-```
-
-기존 복제본이라면 먼저 git pull을 실행하세요. 코드 작업은 app/src에서 합니다.
-
-.env.local에 다음 앱 전용 광고 그룹 ID를 설정하세요. 광고 그룹 ID는 클라이언트 공개 식별자이며 인증 비밀키가 아닙니다. .env.local 자체는 Git에 올리지 않습니다.
-
-```dotenv
-VITE_APP_NAME=mea-luna
-VITE_REWARDED_AD_GROUP_ID=ait.v2.live.d3ab1b486f9b4adb
-VITE_BANNER_AD_GROUP_ID=ait.v2.live.ea5e1ce463474cfe
-VITE_COPYRIGHT_OWNER=밤나무랩
-```
-
-검증 및 번들 생성:
-
-```powershell
-npm test
-node tests/rewarded-ad.test.cjs
-npm run build:ait
-```
-
-생성된 app/mea-luna.ait를 콘솔에 새 버전으로 업로드합니다. 번들은 Git에 포함하지 않습니다.
-
-## 현재 진행 상태
-
-- 리워드 광고 완료 이벤트에서만 운세 열람 권한을 저장합니다.
-- 같은 날 같은 생년월일·시간에는 재시청 없이 복원합니다. 이전 무료 열람 기록과 구분합니다.
-- 달 관측과 달력 사이에 배너 1개를 연결했습니다.
-- 리워드 모의 테스트 3개 및 .ait 빌드 통과. 실제 토스에서 광고 송출·중도 종료·완료·재접속 확인은 필요합니다.
-- 콘솔 심사·출시 상태와 핵심 지표 등록 완료 여부는 콘솔에서 확인하세요.
-- 앱 내부 정식 이용약관·개인정보처리방침 보완은 후속 작업입니다. 공유 링크 미리보기·앱 진입은 토스 실기기 확인이 필요합니다.
-- 토스 로그인과 유저정보 연동은 현재 사용하지 않습니다.
-
-앱 상세 설명은 app/README.md를 참고하세요. content/는 원본 콘텐츠, content-review/는 문안 개정 자료입니다.
-
-## 2026-10-29 화면·콘텐츠 개정
-
-- 수호월 이름을 추가하고, 나의 성향 150종의 장점·주의할 점을 각각 세 문단으로 확장했습니다. 나의 달 이야기 첫 문단은 유지하며 당일 실천 과제는 제거했습니다.
-- 오늘의 메시지 영역을 ‘달의 속삭임’으로, 운세 버튼은 ‘광고 보고 오늘의 운세 보기’로 표시해 광고 시청 조건을 미리 알립니다. 리워드 광고 완료 조건은 유지합니다.
-- 성향과 운세 공유를 분리했습니다. 토스에서는 Share.createLink로 앱 진입 링크를 만들고 브라우저 미리보기에서는 intoss 스킴을 사용합니다. 공유 카드 미리보기와 PNG 저장을 제공합니다. 카카오톡의 메시지 모양은 공유 대상 앱에 따라 달라지며 카드 이미지가 자동 첨부되는 방식은 아닙니다.
-- 달력 아래에 과학적인 달 이야기 네 편과 제공 자료 이미지 다섯 장을 추가했습니다. 사진 설명과 과학 내용은 NASA 자료로 대조했으며 각 글에서 참고 링크를 제공합니다.
-- 중복 위상 그림과 하단 사업자 상세정보를 정리했습니다.
-- 단위 테스트 13개, 리워드 광고 모의 테스트 3개, 320/390/768 화면·공유·이미지·접근성 동작 확인 및 앱인토스 번들 빌드를 통과했습니다. 토스·카카오톡 실기기 검증은 별도입니다.
+GitHub main → Vercel mymoon → app/에서 npm ci 및 npm run build → dist/ 자동 발행. 상세 실행·개인정보·광고 및 배포 설명은 [app/README.md](app/README.md)를 참고하세요.

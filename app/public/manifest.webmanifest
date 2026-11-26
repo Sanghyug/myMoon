@@ -1,0 +1,17 @@
+{
+  "name": "나의 달 · Mea Luna",
+  "short_name": "나의 달",
+  "lang": "ko",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#70508D",
+  "icons": [
+    {
+      "src": "/assets/icons/app_icon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
