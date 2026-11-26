@@ -34,9 +34,20 @@ npm run preview
 
 현재 위치·공유·클립보드·방향 센서는 브라우저 지원과 권한에 따라 작동합니다. 배포 환경은 HTTPS를 사용하세요. 위치 거절 시 도시 선택, 센서 미지원 시 방위각 안내를 제공합니다.
 
-## 광고
+## Google AdSense 광고
 
-현재 광고 요청, 광고 SDK, 사용자 추적 도구는 없습니다. src/BannerAd.tsx는 렌더링하지 않는 연결 지점입니다. 광고 사업자와 실제 배포 도메인이 정해지면 별도 모듈로 연결하고 광고 안내·필요한 동의·ads.txt 등 해당 사업자의 요구사항을 함께 적용합니다. 콘텐츠 열람과 광고 성공 여부는 분리합니다.
+광고 계정 ID가 아직 없어 기본값은 비활성입니다. 운세 등 모든 콘텐츠는 광고와 무관하게 무료로 열립니다. 배너 위치는 관측 영역과 달력 사이 한 곳입니다.
+
+1. AdSense에 mea-luna.com 사이트를 등록합니다.
+2. Vercel mymoon의 Production 환경 변수에 VITE_ADSENSE_CLIENT=ca-pub-게시자번호를 설정하고 재배포합니다. 게시자 ID는 숫자 16자리여야 합니다. 광고를 활성화하지 않아도 확인용 google-adsense-account 메타 태그와 /ads.txt가 빌드에 생성됩니다. 가짜 ID나 예시 ID는 실제 설정에 사용하지 마세요.
+3. Google 사이트 승인 후 반응형 디스플레이 광고 단위를 만들고 VITE_ADSENSE_SLOT에 광고 단위 숫자 ID를 설정합니다.
+4. AdSense 개인정보 보호 및 메시지에서 필요한 메시지를 구성합니다. EEA·영국·스위스 대상 광고에는 Google 인증 CMP 요건을 확인하세요. https://support.google.com/adsense/answer/13554116
+5. VITE_ADSENSE_ENABLED=true로 설정하고 다시 배포합니다.
+
+광고는 Production 빌드의 mea-luna.com / www.mea-luna.com에서만 요청하며 개발 서버·Vercel 미리보기·기존 vercel.app 주소에서는 송출하지 않습니다. 화면 근처로 스크롤할 때 Google 스크립트를 한 번 로딩합니다. 광고 차단·로딩 오류·미송출 시 콘텐츠 이용은 유지됩니다. 광고 클릭 유도나 리워드 잠금은 없습니다. 앱은 생일·위치 정보를 광고 호출에 넣지 않습니다.
+
+광고 스크립트: https://support.google.com/adsense/answer/9183460
+ads.txt: https://support.google.com/adsense/answer/12171612
 
 ## 계산과 콘텐츠
 
